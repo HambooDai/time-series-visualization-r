@@ -1,0 +1,201 @@
+---
+title: "Time Series Visualization in R"
+subtitle: "dai.hanbo@stud.hs-fresenius.de<br>401138188"
+author: "Hanbo Dai"
+bibliography: references.bib
+format:
+  revealjs:
+    embed-resources: true
+editor: visual
+---
+
+## A Business Question {.center style="text-align: center;"}
+
+::: {style="text-align: center;"}
+A company records the number of orders every month.
+
+- Which months are usually busy?
+- Is the number of orders increasing or decreasing?
+- How can the company prepare more staff and stock?
+:::
+
+## What is a time series?
+
+It is a list of numbers recorded in time order.
+
+Example:
+
+- January: 100 orders
+- February: 120 orders
+- March: 150 orders
+
+When we put these numbers into a graph, we can see how the business changes over time.
+
+## What do we need to draw a graph?
+
+::: {style="text-align: center; margin-top: 2em;"}
+
+- Time: month, week, or day
+- A number: orders, sales, or passengers...
+
+R puts time on the bottom and the number on the side.
+:::
+
+## Example: airline passengers
+
+This data records the number of airline passengers each month.
+
+- Period: 1949–1960
+- Unit: thousands of passengers
+- We can treat passenger numbers like company orders.
+
+Data source: [@box1994]
+
+## The R instructions
+
+``` r
+library(tidyverse)
+
+air_data <- data.frame(
+  month = time(AirPassengers),
+  passengers = as.numeric(AirPassengers)
+)
+
+ggplot(air_data, aes(x = month, y = passengers)) +
+  geom_line(color = "steelblue", linewidth = 1) +
+  labs(
+    title = "Monthly airline passengers, 1949–1960",
+    x = "Year",
+    y = "Passengers (thousands)"
+  ) +
+  theme_minimal()
+```
+
+Code approach adapted from R Graph Gallery [@rgraphgallery_time]. If you want to load your own data, use orders_data \<- read_csv("orders.csv") after Library(tidyverse)
+
+## Our first line graph
+
+```{r}
+#| echo: false
+#| warning: false
+
+
+library(tidyverse)
+
+air_data <- data.frame(
+  month = time(AirPassengers),
+  passengers = as.numeric(AirPassengers))
+  ggplot(air_data, aes(x = month, y = passengers)) +
+  geom_line(color = "steelblue", linewidth = 1) +
+  labs(
+    title = "Monthly airline passengers, 1949–1960",
+    x = "Year",
+    y = "Passengers (thousands)"
+  ) +
+  theme_minimal()
+```
+
+## What can we see in the chart?
+
+- The number of passengers rises from 1949 to 1960.
+- High points appear at a similar time each year.
+- The difference between low and high months becomes larger over time.
+
+The first graph shows the overall change. Next, we compare the same months across years.
+
+
+## Which months are usually busiest?
+
+```{r}
+#| echo: false
+#| warning: false
+
+air_df <- data.frame(
+  year = floor(time(AirPassengers)),
+  month = cycle(AirPassengers),
+  passengers = as.numeric(AirPassengers)
+) |>
+  mutate(month = factor(month, levels = 1:12, labels = month.abb))
+
+ggplot(
+  air_df,
+  aes(
+    x = month,
+    y = passengers,
+    group = factor(year),
+    color = factor(year)
+  )
+) +
+  geom_line(linewidth = 0.8) +
+  labs(
+    title = "Monthly airline passengers across years",
+    x = "Month",
+    y = "Passengers (thousands)",
+    color = "Year"
+  ) +
+  theme_minimal()
+```
+
+
+## What does the seasonal plot show?
+
+- Passenger numbers are usually lower at the beginning of the year.
+- Most yearly lines reach higher values in July or August.
+- This repeated pattern means that some months are usually busier than others.
+
+For a company, similar monthly patterns can help with planning staff and stock.
+
+
+## How can a company use these graphs?
+
+- The first graph shows whether demand is growing over time.
+- The second graph shows which months are usually busier.
+- Before busy months, a company can prepare more staff, stock, and budget.
+
+Example: If a company has higher orders every July and August, it can prepare before summer.
+
+------------------------------------------------------------------------
+
+
+## Key takeaways
+
+- A line graph shows whether values rise or fall over time.
+- Comparing the same months across years helps identify usually busy months.
+- Companies can use similar patterns to prepare staff, stock, and budget earlier.
+
+## Class exercise for the next class
+
+Open RStudio. Copy the R code below into the Console or an R Script. Then press Ctrl + Enter.
+
+1. Change `col = "darkgreen"` to another colour.
+2. Add a meaningful title using `main =`.
+3. Identify one long-term change and one repeated monthly pattern.
+4. Suggest one business action based on the graph.
+
+```r
+plot(
+  AirPassengers,
+  col = "darkgreen",
+  lwd = 2
+)
+```
+
+## Expected output
+
+```{r}
+#| echo: false
+
+plot(
+  AirPassengers,
+  main = "Monthly airline passengers, 1949–1960",
+  xlab = "Year",
+  ylab = "Passengers (thousands)",
+  col = "darkgreen",
+  lwd = 2
+)
+```
+
+## References
+
+::: {#refs}
+:::

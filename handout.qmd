@@ -1,0 +1,123 @@
+---
+title: "Time Series Visualization in R"
+shorttitle: "TIME SERIES VISUALIZATION"
+
+author:
+  - name: "Hanbo Dai"
+    email: "dai.hanbo@stud.hs-fresenius.de"
+    corresponding: true
+    affiliations:
+      - name: "Hochschule Fresenius University of Applied Sciences"
+        department: "International Management"
+date: "2026-12-02"
+papersize: a4
+bibliography: references.bib
+
+author-note:
+  correspondence-note: "Email: dai.hanbo@stud.hs-fresenius.de; 401138188"
+
+format:
+  apaquarto-html:
+    embed-resources: true
+  apaquarto-pdf: default
+
+editor: visual
+---
+
+## Introduction
+
+Time series visualizations help analysts identify changes over time, unusual observations, trends, and seasonal patterns [@hyndman2021]. This handout uses the AirPassengers dataset, which contains monthly totals of international airline passengers from 1949 to 1960, measured in thousands [@box1994].
+
+
+## What is a time series?
+A time series is a set of observations recorded in time order [@hyndman2021].
+
+In this handout, the data record monthly totals of international airline passengers from 1949 to 1960 [@box1994].
+
+Visualizing these data makes monthly and yearly changes easier to see. These patterns can support business planning by helping companies allocate staff, stock, and budget before busy periods.
+
+## Preparing data for visualisation
+The `AirPassengers` object contains two kinds of information: the time position of each observation and the number of passengers [@box1994].
+
+`time(AirPassengers)` extracts the time position, representing the year and month of each observation. `as.numeric(AirPassengers)` extracts the passenger values as ordinary numbers.
+
+Separating these two parts into columns creates a clear table for visualisation. R can then place time on the horizontal axis and passenger numbers on the vertical axis.
+
+## Creating a line graph in R
+A line graph needs two types of data: time values for the horizontal axis and numerical values for the vertical axis.
+
+In `ggplot2`, `ggplot()` specifies the data and the position of each variable on the graph. `geom_line()` connects the individual data points in time order to create a line. `theme_minimal()` gives the graph a simple and clear appearance [@wickham2016; @rgraphgallery_time].
+
+![](airpassengers_line.png){fig-align="center" width=85%}
+
+**Figure 1**  
+*Monthly international airline passengers, 1949–1960.*
+
+Note. Author's visualisation based on the `AirPassengers` data [@box1994].
+
+## Reading a line graph step by step
+
+To identify a long-term direction, the reader should compare the overall position of the line at the beginning and at the end of the period. The general direction matters more than a single monthly change.
+
+A decline in one month does not necessarily mean that the long-term trend has changed, because short-term fluctuations can occur. When similar high or low points appear in similar months each year, this may indicate a repeated seasonal pattern [@hyndman2021].
+
+However, a graph shows observed patterns rather than their causes. Further information and analysis are needed to explain why passenger numbers or orders change.
+
+
+## Comparing two visualisations
+The first line graph shows changes in passenger numbers across the full period from 1949 to 1960. It is useful for identifying an overall rising or falling trend. However, it is less suitable for comparing the same month across different years because all observations appear on one continuous timeline.
+
+The second visualisation places January to December on the horizontal axis and draws a separate line for each year. This makes it easier to compare the same month across years and identify repeated busy months [@rgraphgallery_time].
+
+
+## Reading trend and seasonality
+
+The total number of passengers increases from 1949 to 1960. This is a long-term trend because it describes the overall direction of the data across many years, rather than changes within a single year [@hyndman2021].
+
+Passenger numbers are usually higher in July and August. This repeated monthly pattern shows seasonality. If a company observes a similar pattern in its own orders or sales, it can prepare staff, budget, and stock before the busy period.
+
+## Business use
+
+An upward long-term trend can support planning for future capacity, such as hiring additional staff, increasing inventory, and allocating a larger budget.
+
+When busy months are expected, a company can prepare these resources in advance. This can reduce the risk of staff shortages or insufficient stock during high-demand periods.
+
+
+## From visualisation to a decision
+
+A practical process begins with collecting monthly order or sales data regularly. The company can update the line graph and compare the current pattern with the same months in earlier years. If demand is increasing and a busy period appears repeatedly, managers can prepare temporary staff, additional stock, or a larger operating budget before that period begins.
+
+Visualisation should support rather than replace a decision. Managers should combine the graphs with information about prices, promotions, available capacity, and unexpected events. After a busy period, the company can compare expected demand with actual demand and adjust the next plan.
+
+
+## Limitations
+Past patterns do not guarantee future demand. Unexpected events, economic changes, and competitors’ actions can cause order levels to change.
+
+In addition, real order data may be irregular. Reliable analysis needs enough historical data to distinguish a repeated pattern from a temporary change. The `AirPassengers` dataset is only an example, so its exact monthly pattern cannot be directly applied to every company.
+
+# References
+
+::: {#refs}
+:::
+
+# Affidavit
+
+I hereby affirm that this submitted paper was authored unaided and solely by me. Additionally, no other sources than those in the reference list were used. Parts of this paper, including tables and figures, that have been taken either verbatim or analogously from other works have in each case been properly cited with regard to their origin and authorship. This paper either in parts or in its entirety, be it in the same or similar form, has not been submitted to any other examination board and has not been published.
+
+I acknowledge that the university may use plagiarism detection software to check my thesis. I agree to cooperate with any investigation of suspected plagiarism and to provide any additional information or evidence requested by the university.
+Checklist:
+
+- [ ] My handout contains 3-5 pages of text (The front page, the affidavit, and the reference list do not count).
+- [x] My submission contains the Quarto file of the handout.
+- [x] My submission contains the Quarto file of the presentation.
+- [ ] My submission contains the HTML file of the handout.
+- [ ] My submission contains the HTML file of the presentation.
+- [ ] My submission contains the PDF file of the handout.
+- [ ] My submission contains the PDF file of the presentation.
+- [ ] The title page of my presentation and handout contain personal details (name, email, matriculation number).
+- [ ] My handout contains a bibliography, created using BibTeX with an APA citation style.
+- [x] Either the handout or the presentation contains R code that verifies my expertise in coding.
+- [ ] The Affidavit is filled out correctly.
+- [ ] The PDF and HTML files of the presentation and the handout are published on GitHub Pages.
+- [ ] I submitted a pull request to the repository https://github.com/hubchev/make_a_pull_request, where I added my GitHub username and the repository related to this submission to the file dadm_ws26.md.
+Hanbo Dai, December 2, 2026, Cologne
