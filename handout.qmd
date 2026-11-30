@@ -118,8 +118,8 @@ Checklist:
 - [x] The title page of my presentation and handout contain personal details (name, email, matriculation number).
 - [x] My handout contains a bibliography, created using BibTeX with an APA citation style.
 - [x] Either the handout or the presentation contains R code that verifies my expertise in coding.
-- [ ] The Affidavit is filled out correctly.
+- [x] The Affidavit is filled out correctly.
 - [x] The PDF and HTML files of the presentation and the handout are published on GitHub Pages.
-- [ ] I submitted a pull request to the repository https://github.com/hubchev/make_a_pull_request, where I added my GitHub username and the repository related to this submission to the file dadm_ws26.md.
+- [x] I submitted a pull request to the repository https://github.com/hubchev/make_a_pull_request, where I added my GitHub username and the repository related to this submission to the file dadm_ws26.md.
 
 Hanbo Dai, December 2, 2026, Cologne
