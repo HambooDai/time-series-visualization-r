@@ -1,6 +1,6 @@
 ---
 title: "Time Series Visualization in R"
-subtitle: "dai.hanbo@stud.hs-fresenius.de<br>401138188"
+subtitle: "Data Analysis for Decision-Making<br>December 2, 2026<br>dai.hanbo@stud.hs-fresenius.de<br>401138188"
 author: "Hanbo Dai"
 bibliography: references.bib
 format:
@@ -163,7 +163,7 @@ Example: If a company has higher orders every July and August, it can prepare be
 - Comparing the same months across years helps identify usually busy months.
 - Companies can use similar patterns to prepare staff, stock, and budget earlier.
 
-## Class exercise for the next class
+## Class exercise
 
 Open RStudio. Copy the R code below into the Console or an R Script. Then press Ctrl + Enter.
 
@@ -198,4 +198,18 @@ plot(
 ## References
 
 ::: {#refs}
+:::
+
+## Handout and GitHub
+
+Scan for the handout PDF:
+
+![](handout-qr.png){width="22%"}
+
+::: {style="font-size: 0.55em;"}
+Presentation: <https://hamboodai.github.io/time-series-visualization-r/presentation.html>
+
+Handout: <https://hamboodai.github.io/time-series-visualization-r/handout.html>
+
+GitHub repository: <https://github.com/HambooDai/time-series-visualization-r>
 :::
