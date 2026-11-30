@@ -71,7 +71,7 @@ ggplot(air_data, aes(x = month, y = passengers)) +
   theme_minimal()
 ```
 
-Code approach adapted from R Graph Gallery [@rgraphgallery_time]. If you want to load your own data, use orders_data \<- read_csv("orders.csv") after Library(tidyverse)
+Code approach adapted from R Graph Gallery [@rgraphgallery_time]. To load your own data, use `orders_data <- read_csv("orders.csv")` after `library(tidyverse)`.
 
 ## Our first line graph
 
@@ -165,7 +165,7 @@ Example: If a company has higher orders every July and August, it can prepare be
 
 ## Class exercise
 
-Open RStudio. Copy the R code below into the Console or an R Script. Then press Ctrl + Enter.
+Open RStudio. Paste the code into the Console and press Enter, or select it in an R Script and press Ctrl + Enter.
 
 1. Change `col = "darkgreen"` to another colour.
 2. Add a meaningful title using `main =`.
